@@ -40,7 +40,7 @@ The rootfs.ext2 is an image file containing the root filesystem used by the kern
 ## Booting ##
 The below command kicks off the RPi boot on QEMU. Modifying the arguments could cause the boot to hang, so use this command as reference if making any changes.
 ```
-qemu-system-aarch64 -M raspi3 -kernel buildroot/output/images/Image -dtb buildroot/output/images/bcm2710-rpi-3-b.dtb -m 1024 -nographic -append "console=ttyAMA0,115200 root=/dev/mmcblk0 fsck.repair=yes rootwait" -device sd-card,drive=mycard -drive if=none,file=buildroot/output/images/boot.vfat,format=raw,id=mycard
+qemu-system-aarch64 -M raspi3 -kernel buildroot/output/images/Image -dtb buildroot/output/images/bcm2710-rpi-3-b.dtb -m 1024 -nographic -append "console=ttyAMA0,115200 root=/dev/mmcblk0 fsck.repair=yes rootwait" -device sd-card,drive=mycard -drive if=none,file=buildroot/output/images/rootfs.ext2,format=raw,id=mycard
 ```
 The `kernel,dtb and rootfs` paths are local to my system. Modify them to point to the correct path on your development machine
 
